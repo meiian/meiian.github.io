@@ -139,6 +139,14 @@ const versions = [
             "Schedule: animes on the same day and hour can now stack in the same line if each of them were piling onto each other",
         ],
         new Date("2026/10/17")
+    ),
+    new Version(
+        "2611.01",
+        [],
+        [
+            "Tierlist: show current season when opening tierlist page",
+        ],
+        new Date("2026/11/04")
     )
 ]
 

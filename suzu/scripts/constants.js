@@ -1,5 +1,5 @@
 const CONST = {
-    VERSION: "2610.01",
+    VERSION: "2611.01",
     SOURCE: "https://codeberg.org/Aralie/Suzu",
     STORAGE: {
         USERINFO : "SUZU_USERINFO",

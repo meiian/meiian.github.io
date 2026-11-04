@@ -606,7 +606,7 @@ const tierlistRenderer = {
 const animeSelector = {
     filteredAnimes: {},
     filters: {
-        season: CONST.SEASONS.SUMMER,
+        season: dateUtils.getCurrentSeason(),
         year: dateUtils.getCurrentYear(),
         title: "",
         alreadyPlaced: [],
@@ -623,7 +623,7 @@ const animeSelector = {
     reset() {
         this.filteredAnimes = {};
         this.filters = {
-            season: CONST.SEASONS.SUMMER,
+            season: dateUtils.getCurrentSeason(),
             year: dateUtils.getCurrentYear(),
             title: "",
             alreadyPlaced: [],

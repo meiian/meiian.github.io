@@ -199,6 +199,19 @@ const dateUtils = {
         return new Date().getFullYear();
     },
 
+    getCurrentSeason() {
+        const now = new Date();
+        if(now.getMonth() < 3) {
+            return CONST.SEASONS.WINTER;
+        } else if (now.getMonth() < 6) {
+            return CONST.SEASONS.SPRING;
+        } else if (now.getMonth() < 9) {
+            return CONST.SEASONS.SUMMER;
+        } else {
+            return CONST.SEASONS.FALL;
+        }
+    },
+
     getDateFromALEpoch(epoch) {
         return new Date(epoch * 1000);
     },
