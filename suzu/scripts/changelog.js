@@ -147,6 +147,14 @@ const versions = [
             "Tierlist: show current season when opening tierlist page",
         ],
         new Date("2026/11/04")
+    ),
+    new Version(
+        "2611.02",
+        [
+            "Mobile: adjusted layout of navbar + activity and recap pages",
+        ],
+        [],
+        new Date("2026/11/07")
     )
 ]
 

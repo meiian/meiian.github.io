@@ -224,3 +224,21 @@
   opacity: 0;
   cursor: initial;
 }
+
+@media only screen and (max-width: 600px) {
+  #wrapped-body {
+    width: 100%;
+  }
+
+  .wrapped-bento {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wrapped-year-selector-cont {
+    position: fixed;
+    bottom: 10vh;
+    background: var(--bg-color);
+    padding: 1em 0em;
+  }
+}

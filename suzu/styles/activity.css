@@ -190,3 +190,38 @@
   transition: opacity 0.1s;
   opacity: 1;
 }
+
+@media only screen and (max-width: 600px) {
+  .stats-activities-day-label {
+    position: inherit;
+    right: inherit;
+  }
+
+  .stats-activities-day {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stats-activities-day-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stats-activities-day-anime {
+    width: 100%;
+    height: initial;
+  }
+
+  .stats-activities-day-anime-cover {
+    width: 100%;
+    height: auto;
+    margin-right: 0em;
+  }
+
+  .stats-activities-day-anime-body {
+    display: none;
+  }
+}
