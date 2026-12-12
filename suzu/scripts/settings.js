@@ -41,6 +41,7 @@ const globalSettings = {
 
     // attributes
     currentTheme: "dark-forest",
+    showTitleOnTierList: false,
 
     // nodes
     activeThemeNode: null,
@@ -57,6 +58,9 @@ const globalSettings = {
 
         const themeColumn = this.renderThemeColumn();
         node.append(themeColumn);
+
+        const tierlistColumn = this.renderTierlistColumn();
+        node.append(tierlistColumn);
 
         return node;
     },
@@ -87,6 +91,33 @@ const globalSettings = {
         themeColumn.append(themeOptions);
         return themeColumn;
     },
+
+    renderTierlistColumn() {
+        const tierlistColumn = document.createElement("div");
+        tierlistColumn.classList.add("settings-column");
+        const tierlistTitle = document.createElement("span");
+        tierlistTitle.classList.add("settings-column-title");
+        tierlistTitle.innerText = "Tierlists";
+        tierlistColumn.append(tierlistTitle);
+        const tierlistOptions = document.createElement("div");
+        tierlistOptions.classList.add("settings-column-body");
+
+        const displaySubtitle = document.createElement("span");
+        displaySubtitle.classList.add("settings-column-subtitle");
+        displaySubtitle.innerText = "Display";
+        tierlistOptions.append(displaySubtitle);
+
+        const showTitleSection = document.createElement("div");
+        showTitleSection.classList.add("settings-option-line");
+        const showTitleSectionLabel = document.createElement("span");
+        showTitleSectionLabel.innerText = "Show titles on covers?";
+        showTitleSection.append(showTitleSectionLabel);
+        showTitleSection.append(this.renderYesNoChoice('showTitleOnTierList'));
+        tierlistOptions.append(showTitleSection);    
+
+        tierlistColumn.append(tierlistOptions);
+        return tierlistColumn;
+    },
     
     renderThemeOptions(themes, themeOptions) {
         for (const t of themes) {
@@ -110,10 +141,35 @@ const globalSettings = {
         }
     },
 
+    renderYesNoChoice(optionId) {
+        const yesNoButton = document.createElement("div");
+        if(globalSettings[optionId]) {
+                yesNoButton.classList.add("active");
+                yesNoButton.innerText = "Yes";
+            } else {
+                yesNoButton.classList.remove("active");
+                yesNoButton.innerText = "No";
+        }
+        yesNoButton.classList.add("settings-option-button", "text-center");
+        yesNoButton.addEventListener("click", function(e) {
+            globalSettings[optionId] = !globalSettings[optionId];
+            if(globalSettings[optionId]) {
+                yesNoButton.classList.add("active");
+                yesNoButton.innerText = "Yes";
+            } else {
+                yesNoButton.classList.remove("active");
+                yesNoButton.innerText = "No";
+            }
+            globalSettings.save();
+        })
+        return yesNoButton;
+    },
+
     readFromStorage() {
         const storedSettings = storage.readSettings();
         if(storedSettings) {
             this.currentTheme = storedSettings.currentTheme;
+            this.showTitleOnTierList = (storedSettings.showTitleOnTierList) ? storedSettings.showTitleOnTierList : false;
         } else {
             this.save();
         }
@@ -121,7 +177,8 @@ const globalSettings = {
 
     save() {
         const toStoreSettings = {
-            "currentTheme": this.currentTheme
+            "currentTheme": this.currentTheme,
+            "showTitleOnTierList": this.showTitleOnTierList
         };
         storage.writeSettings(toStoreSettings);
     }

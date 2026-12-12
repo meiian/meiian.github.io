@@ -183,7 +183,7 @@ class TierItem {
     constructor(anime) {
         if(anime) {
             this.id = crypto.randomUUID();
-            this.title = anime.media.title.english;
+            this.title = (anime.media.title.english) ? anime.media.title.english : anime.media.title.romaji;
             this.cover = anime.media.coverImage.large;
             this.animeId = anime.media.id;
             this.anime = anime;
@@ -575,6 +575,14 @@ const tierlistRenderer = {
         itemNode.id = item.getId();
         itemNode.setAttribute("tier-id", tierId);
         itemNode.draggable = true;
+
+        if(globalSettings.showTitleOnTierList) {
+            const itemTitleNode = document.createElement("div");
+            itemTitleNode.classList.add("tierlist-anime-item-title");
+            itemTitleNode.innerHTML = `<span>${item.getTitle()}</span>`;
+            itemNode.append(itemTitleNode);
+        }
+
 
         itemNode.addEventListener("dragstart", function (ev) {
             const tierId = ev.target.getAttribute("tier-id")

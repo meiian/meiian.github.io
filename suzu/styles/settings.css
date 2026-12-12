@@ -9,7 +9,11 @@
   flex-direction: column;
   height: 100%;
   width: 19em;
-  padding: 0em 0.5em;
+  padding: 0em 1em;
+}
+
+.settings-column:not(:first-child) {
+  border-left: solid 1px var(--neutral-opacity-1);
 }
 
 .settings-column-title {
@@ -32,6 +36,10 @@
   cursor: pointer;
 }
 
+.settings-option-button.text-center {
+  text-align: center;
+}
+
 .settings-option-button:hover,
 .settings-option-button.active {
     background: var(--action-active-color);
@@ -43,4 +51,14 @@
 
 .settings-column-subtitle:not(:first-child) {
   margin-top: 1em;
+}
+
+.settings-option-line {
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+
+.settings-option-line > * {
+  flex-grow: 1;
 }

@@ -155,6 +155,14 @@ const versions = [
         ],
         [],
         new Date("2026/11/07")
+    ),
+    new Version(
+        "2612.01",
+        [
+            "Tierlists: added option in settings to display title on each cover (opt-in, go to Settings page to activate it)",
+        ],
+        [],
+        new Date("2026/12/12")
     )
 ]
 
